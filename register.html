@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akaun - BOY SHOP ONLINE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #4ecdc4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-home {
+            margin-bottom: 20px;
+        }
+
+        .back-home a {
+            color: #ff6b6b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .logo span {
+            color: #4ecdc4;
+        }
+
+        .register-container h2 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #4ecdc4;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(45deg, #ff8e53, #ff6b6b);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+
+        .login-link a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .login-link a:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+        }
+
+        .terms {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .terms h4 {
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+
+        .terms p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .rules {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(78, 205, 196, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .rules h4 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .rules ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules li {
+            margin-bottom: 8px;
+            color: #ccc;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .rules li i {
+            color: #ff6b6b;
+            margin-top: 3px;
+        }
+
+        .auto-debit {
+            background: rgba(255, 142, 83, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #ff8e53;
+        }
+
+        .auto-debit h4 {
+            color: #ff8e53;
+            margin-bottom: 10px;
+        }
+
+        .auto-debit p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #ddd;
+            font-style: italic;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="back-home">
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali ke Halaman Utama</a>
+        </div>
+
+        <div class="logo">
+            <h1>BOY <span>SHOP</span> ONLINE</h1>
+            <p style="color: #aaa; font-size: 0.9rem;">Sistem Auto Payment Touch 'n Go eWallet</p>
+        </div>
+
+        <h2><i class="fas fa-user-plus"></i> Daftar Akaun Baru</h2>
+
+        <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+            <input type="email" id="email" placeholder="contoh@email.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password"><i class="fas fa-lock"></i> Kata Laluan:</label>
+            <input type="password" id="password" placeholder="Minima 6 karakter" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm-password"><i class="fas fa-lock"></i> Sahkan Kata Laluan:</label>
+            <input type="password" id="confirm-password" placeholder="Masukkan semula kata laluan" required>
+        </div>
+
+        <div class="auto-debit">
+            <h4><i class="fas fa-file-signature"></i> Permohonan Auto Debit</h4>
+            <p>"Saya ingin memohon perkhidmatan Autodebit/Autopay untuk pembayaran kad kredit saya secara automatik setiap bulan."</p>
+            <p>"Sila debit jumlah penuh (atau minimum) bil kad kredit saya dari akaun bank/kad kredit yang dinyatakan di bawah."</p>
+            <p>"Saya mengesahkan untuk membenarkan bank mendebit jumlah bil kad kredit saya secara automatik pada tarikh matang."</p>
+        </div>
+
+        <div class="rules">
+            <h4><i class="fas fa-exclamation-circle"></i> Peraturan Pendaftaran</h4>
+            <ul>
+                <li><i class="fas fa-user-check"></i> 1 Orang = 1 Account Sahaja</li>
+                <li><i class="fas fa-ban"></i> Tidak Perlu Nombor WhatsApp</li>
+                <li><i class="fas fa-ban"></i> Tidak Perlu Kode Verifikasi</li>
+                <li><i class="fas fa-envelope"></i> Email Aktif Sahaja</li>
+                <li><i class="fas fa-lock"></i> Simpan Kata Laluan Dengan Selamat</li>
+            </ul>
+        </div>
+
+        <button class="btn-register" onclick="register()">
+            <i class="fas fa-user-plus"></i> Daftar Akaun
+        </button>
+
+        <div class="login-link">
+            <p>Sudah punya akaun? <a href="index.html">Log Masuk di sini</a></p>
+        </div>
+
+        <div class="terms">
+            <h4><i class="fas fa-shield-alt"></i> Terma & Syarat</h4>
+            <p>Dengan mendaftar, anda bersetuju dengan semua terma dan syarat penggunaan sistem BOY SHOP ONLINE. Data anda dilindungi dan tidak akan dikongsi dengan pihak ketiga.</p>
+        </div>
+    </div>
+
+    <script>
+        function register() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (!email || !password || !confirmPassword) {
+                alert('Sila isi semua maklumat!');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Kata laluan mesti minima 6 karakter!');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Kata laluan tidak sama!');
+                return;
+            }
+
+            // Check if email already exists
+            const existingEmail = localStorage.getItem('userEmail');
+            if (existingEmail === email) {
+                alert('Email ini sudah didaftarkan! Sila gunakan email lain atau log masuk.');
+                return;
+            }
+
+            // Save user data
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPassword', password);
+            localStorage.setItem('userBalance', '0');
+            localStorage.setItem('userPremium', 'false');
+            localStorage.setItem('userJoinDate', new Date().toLocaleDateString());
+
+            alert('Pendaftaran berjaya! Anda akan diarahkan ke dashboard.');
+            
+            // Auto login after registration
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('loginTime', new Date().getTime());
+            window.location.href = 'dashboard.html';
+        }
+
+        // Check if already logged in
+        window.onload = function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                alert('Anda sudah log masuk!');
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOY SHOP ONLINE - Auto Payment System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #ff6b6b;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #ff6b6b;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            color: #4ecdc4;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+            align-items: center;
+        }
+
+        /* Login Box */
+        .login-box {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #4ecdc4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-box h2 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #4ecdc4;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(45deg, #ff8e53, #ff6b6b);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+
+        .register-link a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .register-link a:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .promo-banner h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #ff6b6b;
+        }
+
+        .info-box h3 {
+            color: #4ecdc4;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature i {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+
+        /* QR Section */
+        .qr-section {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+
+        .qr-section img {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #4ecdc4;
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+
+        .developer-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <h1>BOY <span>SHOP</span> ONLINE</h1>
+            </div>
+            <div class="tagline">
+                <p><i class="fas fa-shield-alt"></i> Sistem Auto Payment Touch 'n Go eWallet</p>
+            </div>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+            <h3><i class="fas fa-gift"></i> DISCOUNT 20% KEPADA PENGGUNA BAHARU!</h3>
+            <p>Daftar sekarang dan nikmati promo istimewa</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Login Box -->
+            <div class="login-box">
+                <h2><i class="fas fa-sign-in-alt"></i> Log Masuk</h2>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+                    <input type="email" id="email" placeholder="contoh@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Kata Laluan:</label>
+                    <input type="password" id="password" placeholder="Kata laluan anda" required>
+                </div>
+
+                <button class="btn-login" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Log Masuk
+                </button>
+
+                <div class="register-link">
+                    <p>Tiada akaun? <a href="register.html">Daftar di sini</a></p>
+                </div>
+
+                <div class="security-info">
+                    <p><i class="fas fa-shield-alt"></i> <strong>Sistem dilindungi</strong></p>
+                    <p><i class="fas fa-users"></i> 1000+ Pengguna Aktif</p>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Maklumat Sistem</h3>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Auto Payment Instant</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Sistem Terjamin</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-user-plus"></i>
+                        <span>1 User 1 Account</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <span>Support 24/7</span>
+                    </div>
+                </div>
+
+                <!-- QR Code Section -->
+                <div class="qr-section">
+                    <h4><i class="fas fa-qrcode"></i> QR Pembayaran Touch 'n Go</h4>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://touchngo.com.my/100807472080" alt="QR Code TnG">
+                    <p>No Account: <strong>100807472080</strong></p>
+                    <button class="btn-login" style="margin-top: 15px; padding: 10px 20px;" onclick="showPayment()">
+                        <i class="fas fa-wallet"></i> Auto Payment Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Sistem dilindungi • Sahaja • 1000+ Pengguna</strong></p>
+            <div class="developer-info">
+                <p><i class="fas fa-code"></i> Developer: BOY SHOP</p>
+                <p><i class="fab fa-telegram"></i> Telegram: @boyjutawan</p>
+                <p><i class="fas fa-envelope"></i> Hubungi: KECHIXXDARWISH@GMAIL.COM</p>
+                <p><i class="fas fa-phone"></i> Telefon: 01135041561</p>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem;">© 2024 BOY SHOP ONLINE. Hak Cipta Terpelihara.</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto Login untuk Admin
+        const ADMIN_EMAIL = "KECHIXXDARWISH@GMAIL.COM";
+        const ADMIN_PASSWORD = "Daalyalock2010";
+
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                alert('Sila isi email dan kata laluan!');
+                return;
+            }
+
+            // Check admin credentials
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userRole', 'admin');
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('loginTime', new Date().getTime());
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            // Check normal user credentials
+            const storedEmail = localStorage.getItem('userEmail');
+            const storedPassword = localStorage.getItem('userPassword');
+            
+            if (email === storedEmail && password === storedPassword) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('loginTime', new Date().getTime());
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Email atau kata laluan salah! Sila daftar jika tiada akaun.');
+            }
+        }
+
+        function showPayment() {
+            alert('Auto Payment akan diarahkan ke Touch \'n Go eWallet. Pastikan anda telah log masuk di aplikasi TnG.');
+            // Simulate TnG payment
+            window.open('https://touchngo.com.my/payment', '_blank');
+        }
+
+        // Check if already logged in
+        window.onload = function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                const loginTime = parseInt(localStorage.getItem('loginTime'));
+                const currentTime = new Date().getTime();
+                const hoursDiff = (currentTime - loginTime) / (1000 * 60 * 60);
+                
+                // Auto logout after 24 hours
+                if (hoursDiff < 24) {
+                    const userRole = localStorage.getItem('userRole');
+                    if (userRole === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'dashboard.html';
+                    }
+                } else {
+                    localStorage.removeItem('isLoggedIn');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

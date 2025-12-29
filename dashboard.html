@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BOY SHOP ONLINE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #0f0f0f;
+            --light: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary), #ff8e53);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .welcome-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .balance-card {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .balance-card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--light);
+            margin: 15px 0;
+        }
+
+        .btn-topup {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.1);
+        }
+
+        .action-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        /* Products Section */
+        .products-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .product-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--light);
+            margin: 15px 0;
+        }
+
+        .product-price span {
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Premium Section */
+        .premium-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 2px solid var(--secondary);
+        }
+
+        .premium-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .premium-header h2 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .premium-card {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .premium-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .premium-name {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .premium-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--light);
+            margin: 20px 0;
+        }
+
+        .premium-features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .premium-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .premium-features li i {
+            color: var(--primary);
+        }
+
+        /* QR Payment */
+        .qr-payment-section {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 2px solid var(--primary);
+        }
+
+        .qr-container {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .qr-container img {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* Support Section */
+        .support-section {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .support-bot {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .bot-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .developer-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .products-grid,
+            .premium-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .premium-card.popular {
+                transform: none;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-bolt" style="color: var(--primary); font-size: 1.8rem;"></i>
+            <h1>BOY <span style="color: var(--secondary);">SHOP</span> ONLINE</h1>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-item active"><i class="fas fa-home"></i> Home</a>
+            <a href="products.html" class="nav-item"><i class="fas fa-shopping-cart"></i> Shop</a>
+            <a href="cart.html" class="nav-item"><i class="fas fa-shopping-bag"></i> Cart <span class="badge badge-primary cart-count">0</span></a>
+            <a href="transactions.html" class="nav-item"><i class="fas fa-history"></i> Transaksi</a>
+            <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" class="nav-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h1>Selamat Datang, <span id="userName">Pengguna</span>! 👋</h1>
+                <p>Nikmati perkhidmatan auto payment terpantas dengan Touch 'n Go eWallet</p>
+            </div>
+            
+            <div class="balance-card">
+                <h3><i class="fas fa-wallet"></i> Baki Semasa</h3>
+                <div class="balance-amount">RM<span id="currentBalance">0.00</span></div>
+                <button class="btn-topup" onclick="showTopupModal()">
+                    <i class="fas fa-plus-circle"></i> Top Up Sekarang
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card" onclick="window.location.href='products.html'">
+                <i class="fas fa-store"></i>
+                <h3>Belanja</h3>
+                <p>Lihat semua produk</p>
+            </div>
+            
+            <div class="action-card" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Keranjang</h3>
+                <p><span class="cart-count">0</span> item</p>
+            </div>
+            
+            <div class="action-card" onclick="window.location.href='transactions.html'">
+                <i class="fas fa-receipt"></i>
+                <h3>Transaksi</h3>
+                <p>Lihat sejarah</p>
+            </div>
+            
+            <div class="action-card" onclick="showSupport()">
+                <i class="fas fa-headset"></i>
+                <h3>Bantuan</h3>
+                <p>Chat dengan bot</p>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2><i class="fas fa-gift"></i> Layanan Popular</h2>
+                <a href="products.html" style="color: var(--primary); text-decoration: none;">
+                    Lihat Semua <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <h3>UNBANNED WHATSAPP</h3>
+                        <span class="badge badge-primary">Popular</span>
+                    </div>
+                    <p style="color: #ccc; margin-bottom: 15px;">Perkhidmatan unbanned WhatsApp terpantas</p>
+                    
+                    <div class="product-price">
+                        RM20 <span>/ perkhidmatan</span>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart(1)" style="flex: 1;">
+                            <i class="fas fa-cart-plus"></i> Tambah
+                        </button>
+                        <button class="btn btn-secondary" onclick="buyNow(1)" style="flex: 1;">
+                            <i class="fas fa-bolt"></i> Bayar Sekarang
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <h3>NOMBOR WHATSAPP MALAYSIA</h3>
+                        <span class="badge badge-secondary">Baru</span>
+                    </div>
+                    <p style="color: #ccc; margin-bottom: 15px;">Nombor WhatsApp Malaysia aktif</p>
+                    
+                    <div class="product-price">
+                        RM15 <span>/ nombor</span>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart(2)" style="flex: 1;">
+                            <i class="fas fa-cart-plus"></i> Tambah
+                        </button>
+                        <button class="btn btn-secondary" onclick="buyNow(2)" style="flex: 1;">
+                            <i class="fas fa-bolt"></i> Bayar Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Section -->
+        <div class="premium-section">
+            <div class="premium-header">
+                <h2><i class="fas fa-crown"></i> Premium Membership</h2>
+                <p>Upgrade untuk dapatkan kelebihan eksklusif</p>
+            </div>
+            
+            <div class="premium-grid">
+                <!-- Basic -->
+                <div class="premium-card">
+                    <div class="premium-name">BASIC</div>
+                    <div class="premium-price">RM20</div>
+                    <ul class="premium-features">
+                        <li><i class="fas fa-check"></i> Basic Support</li>
+                        <li><i class="fas fa-check"></i> Standard Speed</li>
+                        <li><i class="fas fa-check"></i> 1 Device</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="purchasePremium(1)" style="width: 100%;">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+                
+                <!-- Standard (Popular) -->
+                <div class="premium-card popular">
+                    <div class="popular-badge">POPULAR</div>
+                    <div class="premium-name">STANDARD</div>
+                    <div class="premium-price">RM35</div>
+                    <ul class="premium-features">
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Faster Speed</li>
+                        <li><i class="fas fa-check"></i> No Ads</li>
+                        <li><i class="fas fa-check"></i> 2 Devices</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="purchasePremium(2)" style="width: 100%;">
+                        <i class="fas fa-bolt"></i> Pilih Plan
+                    </button>
+                </div>
+                
+                <!-- Advanced -->
+                <div class="premium-card">
+                    <div class="premium-name">ADVANCED</div>
+                    <div class="premium-price">RM45</div>
+                    <ul class="premium-features">
+                        <li><i class="fas fa-check"></i> 24/7 Support</li>
+                        <li><i class="fas fa-check"></i> Highest Speed</li>
+                        <li><i class="fas fa-check"></i> All Features</li>
+                        <li><i class="fas fa-check"></i> 5 Devices</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="purchasePremium(3)" style="width: 100%;">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+                
+                <!-- Ultimate -->
+                <div class="premium-card">
+                    <div class="premium-name">ULTIMATE</div>
+                    <div class="premium-price">RM60</div>
+                    <ul class="premium-features">
+                        <li><i class="fas fa-check"></i> VIP Support</li>
+                        <li><i class="fas fa-check"></i> Ultra Speed</li>
+                        <li><i class="fas fa-check"></i> All Features + Bonus</li>
+                        <li><i class="fas fa-check"></i> Unlimited Devices</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="purchasePremium(4)" style="width: 100%;">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Payment -->
+        <div class="qr-payment-section">
+            <h2><i class="fas fa-qrcode"></i> Touch 'n Go Auto Payment</h2>
+            <p>Scan QR code di bawah untuk pembayaran automatik</p>
+            
+            <div class="qr-container">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://touchngo.com.my/100807472080" alt="QR Code">
+            </div>
+            
+            <p style="margin: 15px 0; font-size: 1.2rem;">
+                <strong>No Account TnG:</strong> 100807472080
+            </p>
+            
+            <button class="btn btn-primary" onclick="showAutoPayment()" style="padding: 15px 30px; font-size: 1.1rem;">
+                <i class="fas fa-bolt"></i> Auto Payment Sekarang
+            </button>
+            
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255, 107, 107, 0.1); border-radius: 8px;">
+                <p><i class="fas fa-info-circle"></i> <strong>Cara Bayar:</strong></p>
+                <p>1. Scan QR dengan app Touch 'n Go</p>
+                <p>2. Masukkan jumlah bayaran</p>
+                <p>3. Konfirmasi pembayaran</p>
+                <p>4. Barang akan dihantar via Telegram</p>
+            </div>
+        </div>
+
+        <!-- Support Section -->
+        <div class="support-section">
+            <h2><i class="fas fa-headset"></i> Pusat Bantuan</h2>
+            <p>Ada masalah atau pertanyaan? Chat dengan bot bantuan kami</p>
+            
+            <div class="support-bot">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div style="flex: 1;">
+                    <h3>SUPPORTBOY</h3>
+                    <p>Bot bantuan automatik 24/7</p>
+                    <button class="btn btn-secondary" onclick="chatWithBot()">
+                        <i class="fas fa-comment"></i> Mulai Chat
+                    </button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 20px; background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
+                <h4><i class="fas fa-question-circle"></i> Cara Menggunakan:</h4>
+                <p>1. PILIH BARANG yang diinginkan</p>
+                <p>2. SIMPAN DALAM TROLI belanja</p>
+                <p>3. PILIH KAEDAH PEMBAYARAN Auto TnG</p>
+                <p>4. MASUKKAN ID PERDAFTARAN anda</p>
+                <p>5. SELESAI PAYMENT MESEJ @boyjutawan di Telegram</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+            <p><strong>Sistem Auto Payment Touch 'n Go eWallet</strong></p>
+            <div class="developer-info">
+                <p><i class="fas fa-code"></i> Developer: BOY SHOP</p>
+                <p><i class="fab fa-telegram"></i> Telegram: @boyjutawan</p>
+                <p><i class="fas fa-envelope"></i> Email: KECHIXXDARWISH@GMAIL.COM</p>
+                <p><i class="fas fa-phone"></i> Telefon: 01135041561</p>
+                <p><i class="fas fa-shield-alt"></i> Sistem Dilindungi • 1000+ Pengguna</p>
+            </div>
+            <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.5);">
+                © 2024 BOY SHOP ONLINE. Hak Cipta Terpelihara.
+            </p>
+        </div>
+    </div>
+
+    <!-- Topup Modal -->
+    <div id="topupModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-plus-circle"></i> Top Up Balance</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;">
+                <button class="btn" onclick="quickTopup(10)" style="background: rgba(255, 107, 107, 0.1);">RM10</button>
+                <button class="btn" onclick="quickTopup(20)" style="background: rgba(255, 107, 107, 0.1);">RM20</button>
+                <button class="btn" onclick="quickTopup(50)" style="background: rgba(255, 107, 107, 0.1);">RM50</button>
+                <button class="btn" onclick="quickTopup(100)" style="background: rgba(255, 107, 107, 0.1);">RM100</button>
+            </div>
+            
+            <input type="number" id="customAmount" class="form-control" placeholder="Masukkan jumlah custom" min="1">
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="processTopup()" style="flex: 1;">
+                    <i class="fas fa-check"></i> Top Up
+                </button>
+                <button class="btn" onclick="closeModal('topupModal')" style="flex: 1; background: rgba(255, 255, 255, 0.1);">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--secondary); margin-bottom: 20px;"><i class="fas fa-bolt"></i> Auto Payment</h2>
+            
+            <div id="paymentSteps" style="margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">1</div>
+                        <span>Pilih Barang</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">2</div>
+                        <span>Bayar</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background: #666; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">3</div>
+                        <span>Terima Barang</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-info-circle"></i> Pembayaran akan diproses secara automatik melalui Touch 'n Go eWallet
+            </p>
+            
+            <button class="btn btn-primary" onclick="processPayment()" style="width: 100%; padding: 15px;">
+                <i class="fas fa-bolt"></i> Proses Auto Payment
+            </button>
+            
+            <p style="margin-top: 15px; font-size: 0.9rem; text-align: center; color: #ccc;">
+                Selepas payment, mesej @boyjutawan di Telegram untuk terima barang
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update user info
+            const userEmail = localStorage.getItem('userEmail');
+            const userBalance = localStorage.getItem('userBalance') || '0';
+            
+            document.getElementById('userName').textContent = userEmail || 'Pengguna';
+            document.getElementById('currentBalance').textContent = parseFloat(userBalance).toFixed(2);
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Auto refresh balance every 30 seconds
+            setInterval(() => {
+                const updatedBalance = localStorage.getItem('userBalance') || '0';
+                document.getElementById('currentBalance').textContent = parseFloat(updatedBalance).toFixed(2);
+            }, 30000);
+        });
+        
+        // Navigation functions
+        function showTopupModal() {
+            document.getElementById('topupModal').style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function quickTopup(amount) {
+            document.getElementById('customAmount').value = amount;
+        }
+        
+        function processTopup() {
+            const amount = parseFloat(document.getElementById('customAmount').value);
+            if (!amount || amount < 1) {
+                alert('Sila masukkan jumlah yang sah!');
+                return;
+            }
+            
+            if (topUpBalance(amount)) {
+                document.getElementById('currentBalance').textContent = userBalance.toFixed(2);
+                closeModal('topupModal');
+                showNotification(`Berjaya top up RM${amount}!`, 'success');
+            }
+        }
+        
+        function showAutoPayment() {
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+        
+        function buyNow(productId) {
+            if (confirm('Beli terus dengan Auto Payment?')) {
+                purchaseProduct(productId);
+            }
+        }
+        
+        function processPayment() {
+            showNotification('Memproses pembayaran...', 'info');
+            setTimeout(() => {
+                showNotification('Payment berjaya! Mesej @boyjutawan di Telegram.', 'success');
+                closeModal('paymentModal');
+            }, 2000);
+        }
+        
+        function showSupport() {
+            const message = "CARA GUNA:\n1. PILIH BARANG\n2. SIMPAN DALAM TROLI\n3. PILIH KAEDAH PEMBAYARAN\n4. MASUKKAN ID PERDAFTARAN\n5. SELESAI PAYMENT MESEJ @boyjutawan";
+            alert(message);
+        }
+        
+        function chatWithBot() {
+            const botResponse = "🤖 SUPPORTBOY: Hello! Saya bot bantuan BOY SHOP.\n\n" +
+                              "Untuk bantuan:\n" +
+                              "1. PILIH BARANG yang diinginkan\n" +
+                              "2. SIMPAN DALAM TROLI belanja\n" +
+                              "3. PILIH KAEDAH PEMBAYARAN Auto TnG\n" +
+                              "4. MASUKKAN ID PERDAFTARAN anda\n" +
+                              "5. SELESAI PAYMENT MESEJ @boyjutawan di Telegram\n\n" +
+                              "Ada soalan lain?";
+            
+            alert(botResponse);
+        }
+        
+        function logout() {
+            if (confirm('Anda pasti ingin logout? (Sistem ini susah untuk login semula)')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('loginTime');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Prevent accidental logout
+        localStorage.setItem('preventLogout', 'true');
+        
+        // Keep session alive
+        setInterval(() => {
+            localStorage.setItem('loginTime', new Date().getTime());
+        }, 5 * 60 * 1000);
+        
+        // Warn before leaving
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+    </script>
+</body>
+</html>

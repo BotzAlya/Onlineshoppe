@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BOY SHOP ONLINE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --danger: #ff4757;
+            --warning: #ffa502;
+            --success: #2ed573;
+        }
+
+        body {
+            background: #0f0f0f;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Admin Header */
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary), #ff8e53);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .admin-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .admin-title p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .admin-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Admin Navigation */
+        .admin-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .admin-nav button {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-nav button:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .admin-nav button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Admin Content */
+        .admin-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        /* User Management */
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .user-table th {
+            background: rgba(255, 107, 107, 0.2);
+            padding: 15px;
+            text-align: left;
+            color: var(--primary);
+        }
+
+        .user-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-edit {
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--secondary);
+        }
+
+        .btn-delete {
+            background: rgba(255, 71, 87, 0.2);
+            color: var(--danger);
+        }
+
+        .btn-view {
+            background: rgba(255, 165, 2, 0.2);
+            color: var(--warning);
+        }
+
+        /* Transaction Management */
+        .transaction-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            min-width: 200px;
+        }
+
+        /* System Settings */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .setting-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-card h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .setting-item input,
+        .setting-item select,
+        .setting-item textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+        }
+
+        /* Quick Actions */
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .quick-action-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .quick-action-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .quick-action-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .chart-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .chart-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Modal */
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .admin-modal-content {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .admin-stats {
+                justify-content: center;
+            }
+            
+            .user-table {
+                font-size: 0.9rem;
+            }
+            
+            .user-actions {
+                flex-direction: column;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-group select,
+            .filter-group input {
+                min-width: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-nav {
+                flex-direction: column;
+            }
+            
+            .admin-nav button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .quick-actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+                <p>BOY SHOP ONLINE Management System</p>
+            </div>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-number" id="totalUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Today's Revenue</div>
+                    <div class="stat-number" id="todayRevenue">RM0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending Orders</div>
+                    <div class="stat-number" id="pendingOrders">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">System Status</div>
+                    <div class="stat-number" style="color: var(--success);">ONLINE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Navigation -->
+        <div class="admin-nav">
+            <button class="active" onclick="showSection('overview')">
+                <i class="fas fa-tachometer-alt"></i> Overview
+            </button>
+            <button onclick="showSection('users')">
+                <i class="fas fa-users"></i> User Management
+            </button>
+            <button onclick="showSection('transactions')">
+                <i class="fas fa-exchange-alt"></i> Transactions
+            </button>
+            <button onclick="showSection('products')">
+                <i class="fas fa-box"></i> Products
+            </button>
+            <button onclick="showSection('settings')">
+                <i class="fas fa-cog"></i> System Settings
+            </button>
+            <button onclick="logout()" style="background: rgba(255, 71, 87, 0.2);">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+
+        <!-- Admin Content -->
+        <div class="admin-content">
+            <!-- Overview Section -->
+            <div id="overviewSection" class="admin-section">
+                <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-chart-line"></i> System Overview</h2>
+                
+                <!-- Quick Stats -->
+                <div class="quick-actions-grid">
+                    <div class="quick-action-card" onclick="showSection('users')">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Add New User</h3>
+                        <p>Create new user account manually</p>
+                    </div>
+                    <div class="quick-action-card" onclick="showSection('products')">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Add Product</h3>
+                        <p>Add new product/service</p>
+                    </div>
+                    <div class="quick-action-card" onclick="viewAllTransactions()">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h3>View Reports</h3>
+                        <p>Generate sales reports</p>
+                    </div>
+                    <div class="quick-action-card" onclick="showSection('settings')">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>System Settings</h3>
+                        <p>Configure system parameters</p>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Revenue Chart</h3>
+                        <canvas id="revenueChart" width="400" height="200" style="width: 100%; height: 200px;"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> User Distribution</h3>
+                        <canvas id="userChart" width="400" height="200" style="width: 100%; height: 200px;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div style="margin-top: 40px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 20px;"><i class="fas fa-history"></i> Recent Activities</h3>
+                    <div id="recentActivities">
+                        <p>Loading activities...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Section -->
+            <div id="usersSection" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-users"></i> User Management</h2>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                    <input type="text" id="userSearch" placeholder="Search users by email..." class="form-control" style="flex: 1; min-width: 250px;">
+                    <button class="btn btn-primary" onclick="addUser()">
+                        <i class="fas fa-user-plus"></i> Add User
+                    </button>
+                </div>
+
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Join Date</th>
+                            <th>Balance</th>
+                            <th>Premium</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Transactions Section -->
+            <div id="transactionsSection" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-exchange-alt"></i> Transaction Management</h2>
+                
+                <div class="transaction-filters">
+                    <div class="filter-group">
+                        <label>Date From</label>
+                        <input type="date" id="dateFrom">
+                    </div>
+                    <div class="filter-group">
+                        <label>Date To</label>
+                        <input type="date" id="dateTo">
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="statusFilter">
+                            <option value="">All</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Type</label>
+                        <select id="typeFilter">
+                            <option value="">All</option>
+                            <option value="purchase">Purchase</option>
+                            <option value="topup">Top Up</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="filterTransactions()" style="align-self: flex-end; padding: 10px 20px;">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportTransactions()" style="align-self: flex-end; padding: 10px 20px;">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <!-- Transactions will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Products Section -->
+            <div id="productsSection" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-box"></i> Product Management</h2>
+                
+                <button class="btn btn-primary" onclick="showAddProductModal()" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <!-- Product Cards will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settingsSection" class="admin-section" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-cog"></i> System Settings</h2>
+                
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3><i class="fas fa-wallet"></i> Payment Settings</h3>
+                        
+                        <div class="setting-item">
+                            <label>Touch 'n Go Account Number</label>
+                            <input type="text" id="tngAccount" value="100807472080">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>QR Code URL</label>
+                            <input type="text" id="qrUrl" value="https://qrco.de/bgXav3">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Auto Payment Status</label>
+                            <select id="autoPaymentStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-bullhorn"></i> Promo Settings</h3>
+                        
+                        <div class="setting-item">
+                            <label>New User Discount (%)</label>
+                            <input type="number" id="newUserDiscount" value="20" min="0" max="100">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Promo Message</label>
+                            <textarea id="promoMessage" rows="3">DISCOUNT 20% KEPADA PENGGUNA BAHARU</textarea>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Promo Active</label>
+                            <select id="promoActive">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                        
+                        <div class="setting-item">
+                            <label>Admin Email</label>
+                            <input type="email" id="adminEmail" value="KECHIXXDARWISH@GMAIL.COM">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Max Login Attempts</label>
+                            <input type="number" id="maxLoginAttempts" value="5" min="1">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Session Timeout (minutes)</label>
+                            <input type="number" id="sessionTimeout" value="1440" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-robot"></i> Bot Settings</h3>
+                        
+                        <div class="setting-item">
+                            <label>Support Bot Name</label>
+                            <input type="text" id="botName" value="SUPPORTBOY">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Telegram Bot Username</label>
+                            <input type="text" id="telegramBot" value="@boyjutawan">
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Auto Response Message</label>
+                            <textarea id="autoResponse" rows="4">PILIH BARANG
+DAN SIMPAN DALAM TROLI
+DAN PILIH KAEDAH PEMBAYARAN
+DAN MASUKKAN ID PERDAFTARAN
+SELESAI PAYMENT MESEJ @boyjutawan</textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Save All Settings
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetSettings()">
+                        <i class="fas fa-undo"></i> Reset to Default
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-user-plus"></i> Add New User</h2>
+            
+            <div class="setting-item">
+                <label>Email Address</label>
+                <input type="email" id="newUserEmail" class="form-control">
+            </div>
+            
+            <div class="setting-item">
+                <label>Password</label>
+                <input type="password" id="newUserPassword" class="form-control">
+            </div>
+            
+            <div class="setting-item">
+                <label>Initial Balance</label>
+                <input type="number" id="newUserBalance" class="form-control" value="0">
+            </div>
+            
+            <div class="setting-item">
+                <label>Premium Status</label>
+                <select id="newUserPremium" class="form-control">
+                    <option value="false">No</option>
+                    <option value="true">Yes</option>
+                </select>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn btn-primary" onclick="saveNewUser()" style="flex: 1;">
+                    <i class="fas fa-check"></i> Create User
+                </button>
+                <button class="btn" onclick="closeAdminModal('addUserModal')" style="flex: 1; background: rgba(255, 255, 255, 0.1);">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h2 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-box"></i> Add New Product</h2>
+            
+            <div class="setting-item">
+                <label>Product Name</label>
+                <input type="text" id="newProductName" class="form-control">
+            </div>
+            
+            <div class="setting-item">
+                <label>Description</label>
+                <textarea id="newProductDesc" class="form-control" rows="3"></textarea>
+            </div>
+            
+            <div class="setting-item">
+                <label>Price (RM)</label>
+                <input type="number" id="newProductPrice" class="form-control">
+            </div>
+            
+            <div class="setting-item">
+                <label>Category</label>
+                <select id="newProductCategory" class="form-control">
+                    <option value="service">Service</option>
+                    <option value="product">Product</option>
+                    <option value="digital">Digital</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <label>Stock Quantity</label>
+                <input type="number" id="newProductStock" class="form-control" value="9999">
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn btn-primary" onclick="saveNewProduct()" style="flex: 1;">
+                    <i class="fas fa-check"></i> Add Product
+                </button>
+                <button class="btn" onclick="closeAdminModal('addProductModal')" style="flex: 1; background: rgba(255, 255, 255, 0.1);">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check admin access
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userRole = localStorage.getItem('userRole');
+            const adminEmail = localStorage.getItem('userEmail');
+            
+            if (!isLoggedIn || userRole !== 'admin' || adminEmail !== 'KECHIXXDARWISH@GMAIL.COM') {
+                alert('Akses ditolak! Hanya admin yang dibenarkan.');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Load overview
+            loadOverview();
+        });
+        
+        // Section Navigation
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(section + 'Section').style.display = 'block';
+            
+            // Update active button
+            document.querySelectorAll('.admin-nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Load section data
+            switch(section) {
+                case 'overview':
+                    loadOverview();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'transactions':
+                    loadTransactions();
+                    break;
+                case 'products':
+                    loadProducts();
+                    break;
+                case 'settings':
+                    loadSettings();
+                    break;
+            }
+        }
+        
+        // Load Overview
+        function loadOverview() {
+            // Simulate loading stats
+            document.getElementById('totalUsers').textContent = '1,250';
+            document.getElementById('todayRevenue').textContent = 'RM2,450';
+            document.getElementById('pendingOrders').textContent = '12';
+            
+            // Load recent activities
+            const activities = [
+                { user: 'ahmad@gmail.com', action: 'purchased UNBANNED WHATSAPP', time: '5 min ago' },
+                { user: 'siti@gmail.com', action: 'topped up RM100', time: '15 min ago' },
+                { user: 'ali@gmail.com', action: 'subscribed to PREMIUM', time: '30 min ago' },
+                { user: 'fatimah@gmail.com', action: 'completed payment', time: '1 hour ago' },
+                { user: 'rami@gmail.com', action: 'registered new account', time: '2 hours ago' }
+            ];
+            
+            let activitiesHtml = '';
+            activities.forEach(activity => {
+                activitiesHtml += `
+                    <div style="padding: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${activity.user}</strong> ${activity.action}
+                        </div>
+                        <span style="color: #ccc; font-size: 0.9rem;">${activity.time}</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('recentActivities').innerHTML = activitiesHtml;
+        }
+        
+        // Load Users
+        function loadUsers() {
+            // Simulate users data
+            const users = [
+                { email: 'user1@gmail.com', joinDate: '2024-01-15', balance: 'RM50', premium: 'Yes', status: 'Active' },
+                { email: 'user2@gmail.com', joinDate: '2024-01-20', balance: 'RM0', premium: 'No', status: 'Active' },
+                { email: 'user3@gmail.com', joinDate: '2024-01-25', balance: 'RM120', premium: 'Yes', status: 'Suspended' },
+                { email: 'user4@gmail.com', joinDate: '2024-02-01', balance: 'RM25', premium: 'No', status: 'Active' },
+                { email: 'user5@gmail.com', joinDate: '2024-02-05', balance: 'RM80', premium: 'Yes', status: 'Active' }
+            ];
+            
+            let usersHtml = '';
+            users.forEach(user => {
+                usersHtml += `
+                    <tr>
+                        <td>${user.email}</td>
+                        <td>${user.joinDate}</td>
+                        <td>${user.balance}</td>
+                        <td><span class="badge ${user.premium === 'Yes' ? 'badge-primary' : 'badge-secondary'}">${user.premium}</span></td>
+                        <td><span class="badge ${user.status === 'Active' ? 'badge-primary' : 'badge-secondary'}">${user.status}</span></td>
+                        <td>
+                            <div class="user-actions">
+                                <button class="btn-action btn-edit" onclick="editUser('${user.email}')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-action btn-view" onclick="viewUser('${user.email}')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteUser('${user.email}')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('usersTableBody').innerHTML = usersHtml;
+        }
+        
+        // Load Transactions
+        function loadTransactions() {
+            const transactions = [
+                { id: 'TXN001', user: 'user1@gmail.com', type: 'Purchase', amount: 'RM20', date: '2024-02-15 14:30', status: 'Completed' },
+                { id: 'TXN002', user: 'user2@gmail.com', type: 'Top Up', amount: 'RM50', date: '2024-02-15 15:45', status: 'Completed' },
+                { id: 'TXN003', user: 'user3@gmail.com', type: 'Premium', amount: 'RM35', date: '2024-02-16 10:20', status: 'Pending' },
+                { id: 'TXN004', user: 'user4@gmail.com', type: 'Purchase', amount: 'RM15', date: '2024-02-16 11:30', status: 'Completed' },
+                { id: 'TXN005', user: 'user5@gmail.com', type: 'Top Up', amount: 'RM100', date: '2024-02-16 14:15', status: 'Failed' }
+            ];
+            
+            let transactionsHtml = '';
+            transactions.forEach(trans => {
+                transactionsHtml += `
+                    <tr>
+                        <td>${trans.id}</td>
+                        <td>${trans.user}</td>
+                        <td>${trans.type}</td>
+                        <td>${trans.amount}</td>
+                        <td>${trans.date}</td>
+                        <td><span class="badge ${trans.status === 'Completed' ? 'badge-primary' : trans.status === 'Pending' ? 'badge-secondary' : 'badge-secondary'}">${trans.status}</span></td>
+                        <td>
+                            <button class="btn-action btn-view" onclick="viewTransaction('${trans.id}')">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('transactionsTableBody').innerHTML = transactionsHtml;
+        }
+        
+        // Load Products
+        function loadProducts() {
+            const products = [
+                { name: 'UNBANNED WHATSAPP', price: 'RM20', stock: 'Unlimited', status: 'Active' },
+                { name: 'NOMBOR WHATSAPP MALAYSIA', price: 'RM15', stock: '500', status: 'Active' }
+            ];
+            
+            let productsHtml = '';
+            products.forEach(product => {
+                productsHtml += `
+                    <div class="setting-card">
+                        <h3>${product.name}</h3>
+                        <div style="margin: 20px 0;">
+                            <p><strong>Price:</strong> ${product.price}</p>
+                            <p><strong>Stock:</strong> ${product.stock}</p>
+                            <p><strong>Status:</strong> <span class="badge badge-primary">${product.status}</span></p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-action btn-edit" onclick="editProduct('${product.name}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteProduct('${product.name}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('productsSection').querySelector('.settings-grid').innerHTML = productsHtml;
+        }
+        
+        // Load Settings
+        function loadSettings() {
+            // Settings are already pre-filled in HTML
+        }
+        
+        // Modal Functions
+        function addUser() {
+            document.getElementById('addUserModal').style.display = 'flex';
+        }
+        
+        function showAddProductModal() {
+            document.getElementById('addProductModal').style.display = 'flex';
+        }
+        
+        function closeAdminModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function saveNewUser() {
+            const email = document.getElementById('newUserEmail').value;
+            const password = document.getElementById('newUserPassword').value;
+            const balance = document.getElementById('newUserBalance').value;
+            const premium = document.getElementById('newUserPremium').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+            
+            // In real implementation, save to database
+            alert(`User ${email} created successfully!`);
+            closeAdminModal('addUserModal');
+            loadUsers();
+        }
+        
+        function saveNewProduct() {
+            const name = document.getElementById('newProductName').value;
+            const price = document.getElementById('newProductPrice').value;
+            
+            if (!name || !price) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+            
+            alert(`Product ${name} added successfully!`);
+            closeAdminModal('addProductModal');
+            loadProducts();
+        }
+        
+        function saveSettings() {
+            // Save all settings
+            const settings = {
+                tngAccount: document.getElementById('tngAccount').value,
+                qrUrl: document.getElementById('qrUrl').value,
+                autoPaymentStatus: document.getElementById('autoPaymentStatus').value,
+                newUserDiscount: document.getElementById('newUserDiscount').value,
+                promoMessage: document.getElementById('promoMessage').value,
+                promoActive: document.getElementById('promoActive').value,
+                adminEmail: document.getElementById('adminEmail').value,
+                maxLoginAttempts: document.getElementById('maxLoginAttempts').value,
+                sessionTimeout: document.getElementById('sessionTimeout').value,
+                botName: document.getElementById('botName').value,
+                telegramBot: document.getElementById('telegramBot').value,
+                autoResponse: document.getElementById('autoResponse').value
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('systemSettings', JSON.stringify(settings));
+            
+            alert('Settings saved successfully!');
+        }
+        
+        function resetSettings() {
+            if (confirm('Reset all settings to default?')) {
+                document.getElementById('tngAccount').value = '100807472080';
+                document.getElementById('qrUrl').value = 'https://qrco.de/bgXav3';
+                document.getElementById('autoPaymentStatus').value = 'active';
+                document.getElementById('newUserDiscount').value = '20';
+                document.getElementById('promoMessage').value = 'DISCOUNT 20% KEPADA PENGGUNA BAHARU';
+                document.getElementById('promoActive').value = 'yes';
+                document.getElementById('adminEmail').value = 'KECHIXXDARWISH@GMAIL.COM';
+                document.getElementById('maxLoginAttempts').value = '5';
+                document.getElementById('sessionTimeout').value = '1440';
+                document.getElementById('botName').value = 'SUPPORTBOY';
+                document.getElementById('telegramBot').value = '@boyjutawan';
+                document.getElementById('autoResponse').value = `PILIH BARANG
+DAN SIMPAN DALAM TROLI
+DAN PILIH KAEDAH PEMBAYARAN
+DAN MASUKKAN ID PERDAFTARAN
+SELESAI PAYMENT MESEJ @boyjutawan`;
+                
+                alert('Settings reset to default!');
+            }
+        }
+        
+        function logout() {
+            if (confirm('Logout from admin dashboard?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userRole');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Other functions
+        function filterTransactions() {
+            alert('Filtering transactions...');
+            // Implementation for filtering
+        }
+        
+        function exportTransactions() {
+            alert('Exporting transactions to CSV...');
+            // Implementation for export
+        }
+        
+        function viewAllTransactions() {
+            showSection('transactions');
+        }
+        
+        // Initialize
+        loadOverview();
+    </script>
+</body>
+</html>
